@@ -89,7 +89,7 @@
       "edition": 0
     },
     {
-      "titre": "Pray",
+      "titre": "Transcend",
       "image": "boutique/pray.webp",
       "annee": "2023",
       "texte": "Chanter, taper des mains, sauter, danser : tout fait partie de la prière.",
@@ -115,9 +115,9 @@
       "edition": 0
     },
     {
-      "titre": "Bird",
+      "titre": "Fishbird",
       "image": "boutique/bird.webp",
-      "annee": "",
+      "annee": "2023",
       "texte": "",
       "prix_encadre": 260,
       "lien_encadre": "",
@@ -130,7 +130,7 @@
     {
       "titre": "Fly",
       "image": "boutique/fly.webp",
-      "annee": "",
+      "annee": "2023",
       "texte": "",
       "prix_encadre": 260,
       "lien_encadre": "",
@@ -143,7 +143,7 @@
     {
       "titre": "Respire",
       "image": "boutique/respire.webp",
-      "annee": "",
+      "annee": "2023",
       "texte": "",
       "prix_encadre": 260,
       "lien_encadre": "",
@@ -156,7 +156,7 @@
     {
       "titre": "Laugh / Cry",
       "image": "boutique/laugh-cry.webp",
-      "annee": "",
+      "annee": "2023",
       "texte": "",
       "prix_encadre": 260,
       "lien_encadre": "",
@@ -167,9 +167,9 @@
       "edition": 0
     },
     {
-      "titre": "Eshiv Lev",
+      "titre": "Fatherson",
       "image": "boutique/eshiv-lev.webp",
-      "annee": "",
+      "annee": "2023",
       "texte": "",
       "prix_encadre": 260,
       "lien_encadre": "",
