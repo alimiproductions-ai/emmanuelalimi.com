@@ -178,6 +178,58 @@
       "statut": "disponible",
       "original": false,
       "edition": 0
+    },
+    {
+      "titre": "Amoudim",
+      "image": "boutique/amoudim.webp",
+      "annee": "2023",
+      "texte": "",
+      "prix_encadre": 260,
+      "lien_encadre": "",
+      "prix_print": 120,
+      "lien_print": "",
+      "statut": "disponible",
+      "original": false,
+      "edition": 0
+    },
+    {
+      "titre": "Saba",
+      "image": "boutique/saba.webp",
+      "annee": "",
+      "texte": "",
+      "prix_encadre": 400,
+      "lien_encadre": "",
+      "prix_print": 230,
+      "lien_print": "",
+      "statut": "disponible",
+      "original": false,
+      "edition": 0
+    },
+    {
+      "titre": "Uman",
+      "image": "boutique/uman.webp",
+      "annee": "",
+      "texte": "",
+      "prix_encadre": 260,
+      "lien_encadre": "",
+      "prix_print": 120,
+      "lien_print": "",
+      "statut": "disponible",
+      "original": false,
+      "edition": 0
+    },
+    {
+      "titre": "Mitzva Gedola",
+      "image": "boutique/mitzva-gedola.webp",
+      "annee": "",
+      "texte": "Aussi disponible sur toile ou sur plexiglas, sur commande uniquement.",
+      "prix_encadre": 400,
+      "lien_encadre": "",
+      "prix_print": 230,
+      "lien_print": "",
+      "statut": "disponible",
+      "original": false,
+      "edition": 0
     }
   ],
   "originaux": "Les toiles originales ne sont pas vendues en ligne. Pour acquérir une œuvre d'une collection ou en commander une, écrivez-nous : réponse sous 48 h avec le prix et les détails.",
