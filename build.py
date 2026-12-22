@@ -148,6 +148,8 @@ open(f"{OUT}/404.html", "w", encoding="utf-8").write(html)
 if os.path.exists("admin.html"):
     adm = open("admin.html", encoding="utf-8").read().replace("/*__SHOP__*/null", shop_js)
     open(f"{OUT}/admin.html", "w", encoding="utf-8").write(adm)
+if os.path.isdir("videos"):  # vidéos de l'atelier (mp4 + vignette jpg)
+    shutil.copytree("videos", f"{OUT}/videos")
 for f in ("CNAME", "og-image.jpg"):  # og-image.jpg : aperçu du lien (WhatsApp, Facebook...)
     if os.path.exists(f):
         shutil.copy(f, f"{OUT}/{f}")

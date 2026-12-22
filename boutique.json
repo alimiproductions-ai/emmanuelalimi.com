@@ -188,7 +188,7 @@
       "lien_encadre": "",
       "prix_print": 120,
       "lien_print": "",
-      "statut": "disponible",
+      "statut": "masque",
       "original": false,
       "edition": 0
     },
@@ -201,7 +201,7 @@
       "lien_encadre": "",
       "prix_print": 230,
       "lien_print": "",
-      "statut": "disponible",
+      "statut": "masque",
       "original": false,
       "edition": 0
     },
@@ -214,7 +214,7 @@
       "lien_encadre": "",
       "prix_print": 120,
       "lien_print": "",
-      "statut": "disponible",
+      "statut": "masque",
       "original": false,
       "edition": 0
     },
@@ -227,7 +227,7 @@
       "lien_encadre": "",
       "prix_print": 230,
       "lien_print": "",
-      "statut": "disponible",
+      "statut": "masque",
       "original": false,
       "edition": 0
     }
