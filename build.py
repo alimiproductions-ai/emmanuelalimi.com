@@ -122,7 +122,18 @@ if os.path.exists("boutique.json"):
         except Exception as e:
             print("FAIL jpg", path, e, file=sys.stderr)
         prints.append({**p, "image": base, "w": w, "h": h})
-    boutique = {**b, "prints": prints}
+    # Gros plans : boutique/<nom>-detail.(jpg|png|webp), montrés au survol et dans la visionneuse.
+    details = {}
+    for f in sorted(os.listdir("boutique")):
+        stem, ext = os.path.splitext(f)
+        if stem.endswith("-detail") and ext.lower() in EXT:
+            dbase = f"img/boutique/{slug(stem)}"
+            try:
+                convert(os.path.join("boutique", f), dbase)
+                details[f"img/boutique/{slug(stem[:-7])}"] = dbase
+            except Exception as e:
+                print("FAIL", f, e, file=sys.stderr)
+    boutique = {**b, "prints": prints, "details": details}
     print("boutique", len(prints), "prints")
 
 data = {"series": series, "galeries": {k: [w[:4] for w in v] for k, v in galeries.items()}, "site": site, "boutique": boutique}

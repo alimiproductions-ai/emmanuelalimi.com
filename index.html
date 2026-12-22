@@ -155,6 +155,9 @@ blockquote cite{display:block;margin-top:16px;font:400 13px var(--mono);font-sty
 .print .frame{display:block;aspect-ratio:4/5;width:100%;background:var(--mat);overflow:hidden;position:relative;border:0;padding:0;cursor:zoom-in}
 .print .frame img{width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .print .frame:hover img{transform:scale(1.02)}
+.print .frame img.alt{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.print .frame:hover img.alt{opacity:1}
+@media (hover:none){.print .frame img.alt{display:none}}
 .badge{position:absolute;top:12px;left:12px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--heart);color:var(--heart-ink);padding:8px 11px;border-radius:999px}
 .badge.out{background:var(--ink);color:var(--wall)}
 .print h3{font-size:clamp(24px,2.4vw,30px);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
@@ -442,6 +445,7 @@ const EN_DATA = {
   "Autour de Rabbi Nahman de Breslev et de ceux qui le suivent : visages, phrases et joie.": "Around Rebbe Nachman of Breslov and those who follow him: faces, sayings and joy.",
 };
 const td = v => (LANG==="en" && v && EN_DATA[String(v).trim()]) || v;
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 function src(base, w){ return base ? `${base}-${w>900?1600:800}.webp` : ""; }
 const S = D.site;
 const LOGO = S.logo;
@@ -472,6 +476,7 @@ let liveState = LIVE ? "loading" : "off";
 const SHOP = () => (B.prints||[]).filter(p=>p.statut!=="masque");
 const money = n => LANG==="en" ? `₪${Number(n).toLocaleString("en-US")}` : `${Number(n).toLocaleString("fr-FR")} ₪`;
 const imgOf = (p,w) => p.image_url || src(p.image,w);
+const detOf = (p,w) => { const k=p.image_url ? p.image_url.replace(/^https?:\/\/[^/]+\//,"").replace(/-1600\.webp$/,"") : p.image; const d=(B.details||{})[k]; return d ? src(d,w) : ""; };
 function api(action, body){
   return fetch(`${SHOP_CFG.url}/functions/v1/boutique`, {method:"POST", headers:{"Content-Type":"application/json", apikey:SHOP_CFG.anon, Authorization:`Bearer ${SHOP_CFG.anon}`}, body:JSON.stringify({action, lang:LANG, ...body})})
     .then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||t("Le service ne répond pas.","The service is not responding.")); return j; });
@@ -508,7 +513,7 @@ function printCard(p,i){
   const sub=[p.annee, +p.edition?t(`Édition limitée de ${p.edition} ex.`,`Limited edition of ${p.edition}`):""].filter(Boolean).map(esc).join(" · ");
   const dims = p.w&&p.h ? ` width="${p.w}" height="${p.h}"` : "";
   return `<article class="print reveal">
-    <button class="frame" type="button" data-zoom="${i}" aria-label="${esc(p.titre)}"><img loading="lazy" src="${esc(imgOf(p,800))}"${dims} alt="${esc(p.titre)}">${out?`<span class="badge out">${t("Épuisé","Sold out")}</span>`:pre?`<span class="badge">${t("Précommande","Pre-order")}</span>`:""}</button>
+    <button class="frame" type="button" data-zoom="${i}" aria-label="${esc(p.titre)}"><img loading="lazy" src="${esc(imgOf(p,800))}"${dims} alt="${esc(p.titre)}">${detOf(p,800)?`<img class="alt" loading="lazy" src="${esc(detOf(p,800))}" alt="${esc(p.titre)}, ${t("détail","detail")}">`:""}${out?`<span class="badge out">${t("Épuisé","Sold out")}</span>`:pre?`<span class="badge">${t("Précommande","Pre-order")}</span>`:""}</button>
     <div><h3>${esc(p.titre)}</h3>${sub?`<p class="sub">${sub}</p>`:""}</div>
     ${p.texte?`<p class="txt">${esc(td(p.texte))}</p>`:""}
     ${out||!opts.length?`<p class="sub">${t("Cette édition n'est plus disponible.","This edition is no longer available.")}</p>`:`<fieldset class="opts"><legend class="sr">${esc(p.titre)}</legend>${opts.map((o,j)=>`<label class="opt"><span class="l"><input type="radio" name="opt-${i}" value="${j}"${j?"":" checked"}><span>${esc(o.label)}${o.detail?`<small>${esc(o.detail)}</small>`:""}</span></span><b>${money(o.price)}</b></label>`).join("")}</fieldset>
@@ -520,7 +525,7 @@ function printCard(p,i){
 function wireShop(){
   if (liveState==="loading"){ loadLive().then(()=>{ if((location.hash.slice(1)||"accueil")==="boutique") render(); }); return; }
   const list=SHOP();
-  document.querySelectorAll("[data-zoom]").forEach(b=>b.addEventListener("click",()=>openLB(list.map(p=>({src:imgOf(p,1600),alt:p.titre,cap:p.titre})),+b.dataset.zoom)));
+  document.querySelectorAll("[data-zoom]").forEach(b=>b.addEventListener("click",()=>{ const p=list[+b.dataset.zoom], d=detOf(p,1600); openLB([{src:imgOf(p,1600),alt:p.titre,cap:p.titre}].concat(d?[{src:d,alt:p.titre,cap:p.titre+" · "+t("détail","detail")}]:[]),0); }));
   document.querySelectorAll("[data-buy]").forEach(a=>{
     const i=+a.dataset.buy, p=list[i], opts=printOpts(p), note=document.querySelector(`[data-note="${i}"]`);
     const pick=()=>opts[+(document.querySelector(`input[name="opt-${i}"]:checked`)||{value:0}).value];
@@ -724,35 +729,35 @@ const ROUTES = {
   },
   alimi(){
     const P = LANG==="en" ? [
-      "Born in 1995 in Sarcelles, near Paris, Emmanuel Alimi has been drawing for as long as he can remember, and sold his first canvases at fifteen: pop portraits of Chaplin, Dylan, Gainsbourg. At eighteen he made aliyah to Israel. In Jerusalem he studied video art, documentary and animation at the Bezalel Academy of Arts and Design, and directed several short films, including the documentary Till the Moon Be No More, a night in the life of a follower of Rebbe Nachman.",
-      "From 2018 he drew live, on air, in Benjamin Petrover’s shows on i24NEWS, sketching guests and the news of the day in cities across Israel. He has since exhibited in Jerusalem at the Harmonia Cultural Center, illustrated the Tales of Rebbe Nachman, and built his own series: Respire, a single black line and one red heart; his Pop-Art; and MeOuman, around Breslov.",
+      "Born in 1995 in Sarcelles, near Paris, Emmanuel Alimi has been drawing for as long as he can remember, and sold his first canvases at fifteen: pop portraits of Chaplin, Dylan, Gainsbourg. At eighteen he made aliyah to Israel. In Jerusalem he studied video art, documentary and animation at the **Bezalel Academy of Arts and Design** (2017–2019), and directed several short films, including the documentary **Till the Moon Be No More**, a night in the life of a follower of Rebbe Nachman.",
+      "From 2018 he drew live, on air, in **Benjamin Petrover**’s shows on **i24NEWS**, sketching guests and the news of the day in cities across Israel. He has since exhibited in Jerusalem at the **Harmonia Cultural Center**, illustrated the **Tales of Rebbe Nachman**, and built his own series: **Respire**, a single black line and one red heart; his **Pop-Art**; and **MeOuman**, around Breslov.",
       "For him, omanut (art) and emunah (faith) share the same root: catching an emotion and giving it a body in matter. He lives and paints in Jerusalem.",
     ] : [
-      "Né en 1995 à Sarcelles, Emmanuel Alimi dessine depuis qu’il sait tenir un crayon et vend ses premières toiles à quinze ans : des portraits pop de Chaplin, Dylan, Gainsbourg. À dix-huit ans, il fait son alyah. À Jérusalem, il étudie l’art vidéo, le documentaire et l’animation à la Bezalel Academy of Arts and Design, et réalise plusieurs courts-métrages, dont le documentaire Till the Moon Be No More, une nuit dans la vie d’un élève de Rabbi Nahman.",
-      "À partir de 2018, il croque en direct invités et actualité dans les émissions de Benjamin Petrover sur i24NEWS, en tournée à travers Israël. Il expose depuis à Jérusalem au centre culturel Harmonia, illustre les Contes de Rabbi Nahman et développe ses séries : Respire, un trait noir et un seul cœur rouge ; le Pop-Art ; et MeOuman, autour de Breslev.",
+      "Né en 1995 à Sarcelles, Emmanuel Alimi dessine depuis qu’il sait tenir un crayon et vend ses premières toiles à quinze ans : des portraits pop de Chaplin, Dylan, Gainsbourg. À dix-huit ans, il fait son alyah. À Jérusalem, il étudie l’art vidéo, le documentaire et l’animation à la **Bezalel Academy of Arts and Design** (2017-2019), et réalise plusieurs courts-métrages, dont le documentaire **Till the Moon Be No More**, une nuit dans la vie d’un élève de Rabbi Nahman.",
+      "À partir de 2018, il croque en direct invités et actualité dans les émissions de **Benjamin Petrover** sur **i24NEWS**, en tournée à travers Israël. Il expose depuis à Jérusalem au **centre culturel Harmonia**, illustre les **Contes de Rabbi Nahman** et développe ses séries : **Respire**, un trait noir et un seul cœur rouge ; le **Pop-Art** ; et **MeOuman**, autour de Breslev.",
       "Pour lui, omanout (l’art) et emouna (la foi) partagent la même racine : capter une émotion et la faire exister dans la matière. Il vit et peint à Jérusalem.",
     ];
     const R = LANG==="en" ? [
-      ["Studies","Bezalel Academy of Arts and Design, Jerusalem: video art, documentary, animation"],
-      ["Television","Live caricaturist on i24NEWS, Benjamin Petrover’s shows (from 2018)"],
-      ["Exhibition","Harmonia Cultural Center, Jerusalem (June 2022)"],
-      ["Interviews","Arutz 14, “Israel HaBoker” (2022) · Le Plus Hebdo, “L’Art de vivre d’Emmanuel Alimi” (2020) · Alyah.fr (2017)"],
-      ["Films","Till the Moon Be No More (documentary, 2017) · Tout-Seul(s) (2013) · parodies and short films (2013–2015)"],
+      ["Studies","**Bezalel Academy of Arts and Design**, Jerusalem (2017–2019): video art, documentary, animation"],
+      ["Television","Live caricaturist on **i24NEWS**, **Benjamin Petrover**’s shows (from 2018)"],
+      ["Exhibition","**Harmonia Cultural Center**, Jerusalem (June 2022)"],
+      ["Interviews","**Arutz 14**, “Israel HaBoker” (2022) · **Le Plus Hebdo**, “L’Art de vivre d’Emmanuel Alimi” (2020) · **Alyah.fr** (2017)"],
+      ["Films","**Till the Moon Be No More** (documentary, 2017) · **Tout-Seul(s)** (2013) · parodies and short films (2013–2015)"],
       ["Live painting","Weddings and events in Israel"],
     ] : [
-      ["Formation","Bezalel Academy of Arts and Design, Jérusalem : art vidéo, documentaire, animation"],
-      ["Télévision","Caricaturiste en direct sur i24NEWS, émissions de Benjamin Petrover (à partir de 2018)"],
-      ["Exposition","Centre culturel Harmonia, Jérusalem (juin 2022)"],
-      ["Interviews","Arutz 14, « Israel HaBoker » (2022) · Le Plus Hebdo, « L’Art de vivre d’Emmanuel Alimi » (2020) · Alyah.fr (2017)"],
-      ["Films","Till the Moon Be No More (documentaire, 2017) · Tout-Seul(s) (2013) · parodies et courts-métrages (2013-2015)"],
+      ["Formation","**Bezalel Academy of Arts and Design**, Jérusalem (2017-2019) : art vidéo, documentaire, animation"],
+      ["Télévision","Caricaturiste en direct sur **i24NEWS**, émissions de **Benjamin Petrover** (à partir de 2018)"],
+      ["Exposition","**Centre culturel Harmonia**, Jérusalem (juin 2022)"],
+      ["Interviews","**Arutz 14**, « Israel HaBoker » (2022) · **Le Plus Hebdo**, « L’Art de vivre d’Emmanuel Alimi » (2020) · **Alyah.fr** (2017)"],
+      ["Films","**Till the Moon Be No More** (documentaire, 2017) · **Tout-Seul(s)** (2013) · parodies et courts-métrages (2013-2015)"],
       ["Live painting","Mariages et événements en Israël"],
     ];
     const V = [["AciPoe7Bld8","Till the Moon Be No More",t("Documentaire, 2017","Documentary, 2017")],["gDdhlXROUTo","Tout-Seul(s)",t("Court-métrage, 2013","Short film, 2013")]];
     return head(t("Biographie","Biography"),t("Qui est Alimi ?","Who is Alimi?"),"")+`<div class="wrap"><div class="bio">
       <img class="portrait" src="${src(S.portrait,1200)}" alt="Emmanuel Alimi">
-      <div>${P.map(x=>`<p>${esc(x)}</p>`).join("")}
-      <blockquote style="margin-top:36px">${t("« L'art est un anti-destin. »","“Art is an anti-destiny.”")}<cite>André Malraux</cite></blockquote></div></div>
-      <section class="reperes"><h2>${t("Repères","Highlights")}</h2><dl>${R.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>
+      <div>${P.map(x=>`<p>${md(x)}</p>`).join("")}
+      <blockquote style="margin-top:36px">${t("« Sache que chaque berger a sa propre mélodie… car chaque herbe a son chant à elle. »","“Know that every shepherd has his own melody… for every blade of grass has a song of its own.”")}<cite>${t("Rabbi Nahman de Breslev, Likoutey Moharan II, 63","Rebbe Nachman of Breslov, Likutey Moharan II, 63")}</cite></blockquote></div></div>
+      <section class="reperes"><h2>${t("Repères","Highlights")}</h2><dl>${R.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${md(b)}</dd>`).join("")}</dl></section>
       <section class="videos"><h2>${t("Films","Films")}</h2><div class="vgrid">${V.map(([id,ti,su])=>`<figure><div class="vframe"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(ti)}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption><b>${esc(ti)}</b> · ${esc(su)}</figcaption></figure>`).join("")}</div></section></div>`;
   },
   contact(){ return contactBlock(true); }
