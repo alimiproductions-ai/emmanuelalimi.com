@@ -81,7 +81,8 @@ for s in contenu.get("series", []):
         continue
     cover = next((w[0] for w in works if w[4] == s.get("couverture")), works[0][0])
     series.append({
-        "dossier": s["dossier"], "nom": s["nom"], "code": s.get("code", ""),
+        "dossier": s.get("slug") or s["dossier"], "nom": s["nom"], "code": s.get("code", ""),
+        "label": s.get("label", ""),
         "intro": s.get("intro", ""), "couverture": cover,
         "bannieres": [w[:4] for w in galeries.get(s.get("bannieres") or "", [])] or None,
         "works": [w[:4] for w in works],

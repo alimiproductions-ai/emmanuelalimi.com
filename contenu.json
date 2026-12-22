@@ -2,39 +2,53 @@
   "series": [
     {
       "nom": "Respire",
-      "dossier": "respire",
+      "dossier": "galerie-respire",
       "code": "RES",
       "intro": "La collection Respire : des personnages au trait noir sur fond blanc, une seule couleur pour le cœur. Fishlove, KissLev, Deng, Fly, The LoveSpreader.",
-      "couverture": "02 Respire.png",
-      "bannieres": "respire-bannieres"
+      "couverture": "01 Respire.jpg",
+      "bannieres": "respire-bannieres",
+      "slug": "respire"
     },
     {
       "nom": "Portraits",
-      "dossier": "portraits",
+      "dossier": "galerie-portraits",
       "code": "POR",
       "intro": "Portraits sur commande et figures qui comptent : rabbins, sages, proches. Chaque visage est travaillé à la main, du croquis à l'encadrement.",
-      "couverture": "01 Baba Sali.png"
+      "couverture": "01 Moroccan Lion, Baba Sali.jpg",
+      "slug": "portraits"
     },
     {
       "nom": "Spiritualité",
-      "dossier": "spiritualite",
+      "dossier": "galerie-spiritualite",
       "code": "SPI",
       "intro": "Lettres, lumière et prière : des toiles qui cherchent ce qu'il y a derrière l'image.",
-      "couverture": "02.jpg"
+      "couverture": "01 Arbre de Vie.jpg",
+      "slug": "spiritualite"
     },
     {
       "nom": "Pop-Art",
-      "dossier": "pop-art",
+      "dossier": "galerie-pop-art",
       "code": "POP",
       "intro": "Couleurs franches, icônes détournées, humour : le versant pop du travail d'Alimi.",
-      "couverture": "04.jpg"
+      "couverture": "07 Happiness Without Any Reasons.jpg",
+      "slug": "pop-art"
     },
     {
       "nom": "MeOuman",
-      "dossier": "meouman",
+      "dossier": "galerie-meouman",
       "code": "OUM",
       "intro": "Autour de Rabbi Nahman de Breslev et de ceux qui le suivent : visages, phrases et joie.",
-      "couverture": "11.jpg"
+      "couverture": "01 My Dear Disciple.jpg",
+      "slug": "meouman"
+    },
+    {
+      "nom": "Digital",
+      "dossier": "galerie-digital",
+      "slug": "digital",
+      "code": "DIG",
+      "label": "Design numérique",
+      "intro": "Créations numériques : ces œuvres sont dessinées et composées sur ordinateur (design graphique, typographie, photomontage), puis imprimées sur plexiglas, aluminium ou papier d'art. Avec aussi des couvertures de livres, disponibles en tirage.",
+      "couverture": "11 Maran Roy.jpg"
     }
   ]
 }

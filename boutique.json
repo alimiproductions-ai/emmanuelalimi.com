@@ -59,7 +59,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "disponible",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -72,7 +72,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "disponible",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -85,7 +85,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "disponible",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -98,7 +98,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "disponible",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -111,7 +111,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "disponible",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -124,7 +124,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "disponible",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -137,7 +137,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "disponible",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -150,7 +150,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "disponible",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -163,7 +163,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "disponible",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -176,7 +176,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "disponible",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -189,7 +189,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "masque",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -202,7 +202,7 @@
       "prix_print": 230,
       "lien_print": "",
       "statut": "masque",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -215,7 +215,7 @@
       "prix_print": 120,
       "lien_print": "",
       "statut": "masque",
-      "original": false,
+      "original": true,
       "edition": 0
     },
     {
@@ -228,7 +228,7 @@
       "prix_print": 230,
       "lien_print": "",
       "statut": "masque",
-      "original": false,
+      "original": true,
       "edition": 0
     }
   ],

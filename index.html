@@ -344,6 +344,8 @@ form{display:grid;gap:16px}
 .vgrid figure{margin:0}.vframe{position:relative;aspect-ratio:16/9;background:#000}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vgrid figcaption{margin-top:10px;color:var(--muted)}
+.label-dig{display:inline-block;vertical-align:middle;font:600 10px/1 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border:1px solid currentColor;border-radius:99px;opacity:.75;margin-left:6px;position:relative;top:-2px}
+h1 .label-dig{font-size:12px;top:-6px}
 .atelier-v{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:700px){.atelier-v{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .vframe.vert{aspect-ratio:4/5}.vframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
@@ -419,6 +421,8 @@ let LANG = (()=>{ const q=(location.search.match(/[?&]lang=(en|fr)\b/)||[])[1];
 const t = (fr,en) => LANG==="en" ? en : fr;
 /* Textes venant des fichiers ou de la base (en français) : leur version anglaise. */
 const EN_DATA = {
+  "Design numérique": "Digital design",
+  "Créations numériques : ces œuvres sont dessinées et composées sur ordinateur (design graphique, typographie, photomontage), puis imprimées sur plexiglas, aluminium ou papier d'art. Avec aussi des couvertures de livres, disponibles en tirage.": "Digital works: designed and composed on the computer (graphic design, typography, photomontage), then printed on plexiglass, aluminium or fine art paper. Also book covers, available as prints.",
   "Tirages d'art imprimés et encadrés à l'atelier, à la commande. Livraison incluse partout en Israël.": "Art prints, printed and framed by hand in my studio, made to order. Free delivery anywhere in Israel.",
   "Les toiles originales ne sont pas vendues en ligne. Pour acquérir une œuvre d'une collection ou en commander une, écrivez-nous : réponse sous 48 h avec le prix et les détails.": "Original paintings are not sold online. To acquire a work from a collection or commission one, write to us: we reply within 48 hours with the price and details.",
   "A3 sous passe-partout, cadre noir 40×50 cm": "A3 with mat, black frame 40×50 cm (16×20 in)",
@@ -454,7 +458,7 @@ function src(base, w){ return base ? `${base}-${w>900?1600:800}.webp` : ""; }
 const S = D.site;
 const LOGO = S.logo;
 let COLLECTIONS = [];
-const buildColl = () => { COLLECTIONS = D.series.map(s=>({slug:s.dossier, code:s.code, name:td(s.nom), intro:td(s.intro), cover:s.couverture, banners:s.bannieres, works:s.works})); };
+const buildColl = () => { COLLECTIONS = D.series.map(s=>({slug:s.dossier, code:s.code, label:td(s.label||""), name:td(s.nom), intro:td(s.intro), cover:s.couverture, banners:s.bannieres, works:s.works})); };
 buildColl();
 const GRAPHIC = D.galeries["graphic-design"] || [];
 const ATELIER = D.galeries["atelier"] || [];
@@ -660,7 +664,7 @@ function head(eyebrow, title, lede, crumb){
 }
 function collIndex(){
   return `<div class="colls">${COLLECTIONS.map(c=>`<a class="coll" href="#${c.slug}"><div class="frame"><img loading="lazy" src="${src(c.cover,800)}" alt="${esc(c.name)}"></div>
-  <div class="meta"><h3>${esc(c.name)}</h3><span class="count">${String(c.works.length).padStart(2,"0")} ${t("œuvres","works")}</span></div></a>`).join("")}</div>`;
+  <div class="meta"><h3>${esc(c.name)}${c.label?` <span class="label-dig">${esc(c.label)}</span>`:""}</h3><span class="count">${String(c.works.length).padStart(2,"0")} ${t("œuvres","works")}</span></div></a>`).join("")}</div>`;
 }
 
 const ROUTES = {
@@ -803,11 +807,11 @@ function render(){
   const coll = COLLECTIONS.find(c=>c.slug===route);
   let html;
   if (coll){
-    html = head("","" ,"",coll.name).replace("<h1></h1>",`<h1>${esc(coll.name)}</h1><p class="lede">${esc(coll.intro)}</p>`);
+    html = head("","" ,"",coll.name).replace("<h1></h1>",`<h1>${esc(coll.name)}${coll.label?` <span class="label-dig">${esc(coll.label)}</span>`:""}</h1><p class="lede">${esc(coll.intro)}</p>`);
     if (coll.banners && coll.banners.length) html += `<div class="wrap"><div class="wide-strip" data-lb>${coll.banners.slice(0,3).map((b,i)=>`<button class="work" data-i="${i}"><div class="frame"><img loading="lazy" src="${src(b[0],1600)}" alt="${esc(b[1])}"></div><figcaption><span>${esc(b[1])}</span><span class="cat">${t("Bannière","Banner")}</span></figcaption></button>`).join("")}</div></div>`;
     html += `<div class="wrap">${masonry(coll.works, coll.code)}</div>`;
     const others = COLLECTIONS.filter(c=>c!==coll);
-    html += `<section class="wrap"><div class="sec-head"><h2>${t("Autres séries","Other series")}</h2></div><div class="colls">${others.map(c=>`<a class="coll" href="#${c.slug}"><div class="frame"><img loading="lazy" src="${src(c.cover,800)}" alt="${esc(c.name)}"></div><div class="meta"><h3>${esc(c.name)}</h3><span class="count">${String(c.works.length).padStart(2,"0")} ${t("œuvres","works")}</span></div></a>`).join("")}</div></section>`;
+    html += `<section class="wrap"><div class="sec-head"><h2>${t("Autres séries","Other series")}</h2></div><div class="colls">${others.map(c=>`<a class="coll" href="#${c.slug}"><div class="frame"><img loading="lazy" src="${src(c.cover,800)}" alt="${esc(c.name)}"></div><div class="meta"><h3>${esc(c.name)}${c.label?` <span class="label-dig">${esc(c.label)}</span>`:""}</h3><span class="count">${String(c.works.length).padStart(2,"0")} ${t("œuvres","works")}</span></div></a>`).join("")}</div></section>`;
     LBSRC = {lists:[coll.banners?coll.banners.slice(0,3).map(b=>[b[0],b[1]]):null, coll.works]};
   } else {
     html = route.startsWith("suivi/") && LIVE ? suiviPage(route.slice(6)) : (ROUTES[route]||ROUTES.accueil)();
