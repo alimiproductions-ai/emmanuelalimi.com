@@ -70,12 +70,41 @@ os.makedirs(OUT)
 
 contenu = json.load(open("contenu.json", encoding="utf-8"))
 galeries = {}
+# seuls les dossiers utilisés sont convertis (les anciens dossiers de séries restent dans le dépôt sans ralentir le build)
+used = {"catalogue", "live-painting", "atelier", "graphic-design"}
+for s in contenu.get("series", []):
+    used |= {s.get("dossier"), s.get("bannieres")}
 for name in sorted(os.listdir("oeuvres")) if os.path.isdir("oeuvres") else []:
-    if os.path.isdir(os.path.join("oeuvres", name)):
+    if name in used and os.path.isdir(os.path.join("oeuvres", name)):
         galeries[name] = folder(name)
+
+# Catalogue : oeuvres/catalogue/ contient "NNN Titre.jpg" (vue principale) et "NNNb Titre.jpg",
+# "NNNc …" (autres vues du même tableau, affichées en carrousel). catalogue.json donne pour chaque
+# numéro ses étiquettes (une lettre par série : R Respire, M MeOuman, S Spiritualité, P Pop-Art,
+# O Portraits, D Digital). Une œuvre apparaît dans chaque série dont elle porte l'étiquette.
+tags = json.load(open("catalogue.json", encoding="utf-8")) if os.path.exists("catalogue.json") else {}
+catalogue = []
+for w in galeries.get("catalogue", []):
+    m = re.match(r"\s*(\d+)([a-z]?)", w[4])
+    if not m:
+        continue
+    if m.group(2) and catalogue and catalogue[-1]["n"] == m.group(1):
+        catalogue[-1]["extra"].append(w[:4])
+    else:
+        catalogue.append({"n": m.group(1), "w": w, "extra": []})
 
 series = []
 for s in contenu.get("series", []):
+    if s.get("etiquette"):
+        sel = [c for c in catalogue if s["etiquette"] in tags.get(c["n"], "")]
+        works = [c["w"][:4] + ([c["extra"]] if c["extra"] else []) for c in sel]
+        if not works:
+            continue
+        cover = next((c["w"][0] for c in sel if c["n"] == str(s.get("couverture", ""))), works[0][0])
+        series.append({"dossier": s.get("slug") or s["dossier"], "nom": s["nom"], "code": s.get("code", ""),
+            "label": s.get("label", ""), "intro": s.get("intro", ""), "couverture": cover,
+            "bannieres": [w[:4] for w in galeries.get(s.get("bannieres") or "", [])] or None, "works": works})
+        continue
     works = galeries.get(s["dossier"], [])
     if not works:
         continue

@@ -2,53 +2,59 @@
   "series": [
     {
       "nom": "Respire",
-      "dossier": "galerie-respire",
+      "dossier": "catalogue",
       "code": "RES",
       "intro": "La collection Respire : des personnages au trait noir sur fond blanc, une seule couleur pour le cœur. Fishlove, KissLev, Deng, Fly, The LoveSpreader.",
-      "couverture": "01 Respire.jpg",
+      "couverture": "062",
       "bannieres": "respire-bannieres",
-      "slug": "respire"
+      "slug": "respire",
+      "etiquette": "R"
     },
     {
       "nom": "Portraits",
-      "dossier": "galerie-portraits",
+      "dossier": "catalogue",
       "code": "POR",
       "intro": "Portraits sur commande et figures qui comptent : rabbins, sages, proches. Chaque visage est travaillé à la main, du croquis à l'encadrement.",
-      "couverture": "01 Moroccan Lion, Baba Sali.jpg",
-      "slug": "portraits"
+      "couverture": "052",
+      "slug": "portraits",
+      "etiquette": "O"
     },
     {
       "nom": "Spiritualité",
-      "dossier": "galerie-spiritualite",
+      "dossier": "catalogue",
       "code": "SPI",
       "intro": "Lettres, lumière et prière : des toiles qui cherchent ce qu'il y a derrière l'image.",
-      "couverture": "01 Arbre de Vie.jpg",
-      "slug": "spiritualite"
+      "couverture": "078",
+      "slug": "spiritualite",
+      "etiquette": "S"
     },
     {
       "nom": "Pop-Art",
-      "dossier": "galerie-pop-art",
+      "dossier": "catalogue",
       "code": "POP",
       "intro": "Couleurs franches, icônes détournées, humour : le versant pop du travail d'Alimi.",
-      "couverture": "07 Happiness Without Any Reasons.jpg",
-      "slug": "pop-art"
+      "couverture": "044",
+      "slug": "pop-art",
+      "etiquette": "P"
     },
     {
       "nom": "MeOuman",
-      "dossier": "galerie-meouman",
+      "dossier": "catalogue",
       "code": "OUM",
       "intro": "Autour de Rabbi Nahman de Breslev et de ceux qui le suivent : visages, phrases et joie.",
-      "couverture": "01 My Dear Disciple.jpg",
-      "slug": "meouman"
+      "couverture": "025",
+      "slug": "meouman",
+      "etiquette": "M"
     },
     {
       "nom": "Digital",
-      "dossier": "galerie-digital",
+      "dossier": "catalogue",
       "slug": "digital",
       "code": "DIG",
       "label": "Design numérique",
       "intro": "Créations numériques : ces œuvres sont dessinées et composées sur ordinateur (design graphique, typographie, photomontage), puis imprimées sur plexiglas, aluminium ou papier d'art. Avec aussi des couvertures de livres, disponibles en tirage.",
-      "couverture": "11 Maran Roy.jpg"
+      "couverture": "013",
+      "etiquette": "D"
     }
   ]
 }
