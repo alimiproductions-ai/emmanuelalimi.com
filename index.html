@@ -332,6 +332,15 @@ form{display:grid;gap:16px}
 .bio p{max-width:62ch}
 .bio .portrait{background:var(--mat)}
 @media (max-width:800px){.bio{grid-template-columns:1fr}}
+.reperes,.videos{margin-top:clamp(48px,7vw,96px)}
+.reperes dl{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,4fr);gap:14px 32px;margin:24px 0 0}
+.reperes dt{font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.8em;padding-top:.2em}
+.reperes dd{margin:0}
+@media (max-width:600px){.reperes dl{grid-template-columns:1fr;gap:4px}.reperes dd{margin-bottom:14px}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:24px}
+.vgrid figure{margin:0}.vframe{position:relative;aspect-ratio:16/9;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vgrid figcaption{margin-top:10px;color:var(--muted)}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding-block:32px;margin-top:clamp(40px,6vw,80px)}
@@ -715,21 +724,36 @@ const ROUTES = {
   },
   alimi(){
     const P = LANG==="en" ? [
-      "Born in France in 1995, Emmanuel left his native country for his Promised Land, with one promise in mind: to share his art and help people discover it.",
-      "An artist stuck in a programmer's body, his talent exploded at 13, when he started painting the little voices in his head, from Ray Charles to Robert De Niro and Bob Dylan.",
-      "Pop culture remains an obvious influence, but Alimi chose to step away from it and create for the sake of creating, a kind of escape for a boiling mind.",
-      "Today a budding caricaturist, expert portraitist, future prime minister (or future Mark Zuckerberg), the son of Superman has decided to take action and create great works for YOU alone!",
+      "Born in 1995 in Sarcelles, near Paris, Emmanuel Alimi has been drawing for as long as he can remember, and sold his first canvases at fifteen: pop portraits of Chaplin, Dylan, Gainsbourg. At eighteen he made aliyah to Israel. In Jerusalem he studied video art, documentary and animation at the Bezalel Academy of Arts and Design, and directed several short films, including the documentary Till the Moon Be No More, a night in the life of a follower of Rebbe Nachman.",
+      "From 2018 he drew live, on air, in Benjamin Petrover’s shows on i24NEWS, sketching guests and the news of the day in cities across Israel. He has since exhibited in Jerusalem at the Harmonia Cultural Center, illustrated the Tales of Rebbe Nachman, and built his own series: Respire, a single black line and one red heart; his Pop-Art; and MeOuman, around Breslov.",
+      "For him, omanut (art) and emunah (faith) share the same root: catching an emotion and giving it a body in matter. He lives and paints in Jerusalem.",
     ] : [
-      "Né en France en 1995, Emmanuel quitte son pays natal pour sa Terre Promise, avec une promesse en tête : réussir à partager et faire découvrir son art.",
-      "Artiste coincé dans le corps d'un informaticien, son talent explose à l'âge de 13 ans, où il commence à peindre les petites voix dans sa tête, de Ray Charles à Robert De Niro en passant par Bob Dylan.",
-      "La Pop Culture restant une influence évidente pour Alimi, il décide de s'en détacher et de créer pour créer, une sorte d'échappatoire pour un cerveau en ébullition.",
-      "Aujourd'hui caricaturiste en herbe, expert portraitiste, futur premier ministre (ou futur Mark Zuckerberg), le fils de Superman décide de passer à l'action et de réaliser de grandes œuvres pour VOUS seulement !",
+      "Né en 1995 à Sarcelles, Emmanuel Alimi dessine depuis qu’il sait tenir un crayon et vend ses premières toiles à quinze ans : des portraits pop de Chaplin, Dylan, Gainsbourg. À dix-huit ans, il fait son alyah. À Jérusalem, il étudie l’art vidéo, le documentaire et l’animation à la Bezalel Academy of Arts and Design, et réalise plusieurs courts-métrages, dont le documentaire Till the Moon Be No More, une nuit dans la vie d’un élève de Rabbi Nahman.",
+      "À partir de 2018, il croque en direct invités et actualité dans les émissions de Benjamin Petrover sur i24NEWS, en tournée à travers Israël. Il expose depuis à Jérusalem au centre culturel Harmonia, illustre les Contes de Rabbi Nahman et développe ses séries : Respire, un trait noir et un seul cœur rouge ; le Pop-Art ; et MeOuman, autour de Breslev.",
+      "Pour lui, omanout (l’art) et emouna (la foi) partagent la même racine : capter une émotion et la faire exister dans la matière. Il vit et peint à Jérusalem.",
     ];
+    const R = LANG==="en" ? [
+      ["Studies","Bezalel Academy of Arts and Design, Jerusalem: video art, documentary, animation"],
+      ["Television","Live caricaturist on i24NEWS, Benjamin Petrover’s shows (from 2018)"],
+      ["Exhibition","Harmonia Cultural Center, Jerusalem (June 2022)"],
+      ["Interviews","Arutz 14, “Israel HaBoker” (2022) · Le Plus Hebdo, “L’Art de vivre d’Emmanuel Alimi” (2020) · Alyah.fr (2017)"],
+      ["Films","Till the Moon Be No More (documentary, 2017) · Tout-Seul(s) (2013) · parodies and short films (2013–2015)"],
+      ["Live painting","Weddings and events in Israel"],
+    ] : [
+      ["Formation","Bezalel Academy of Arts and Design, Jérusalem : art vidéo, documentaire, animation"],
+      ["Télévision","Caricaturiste en direct sur i24NEWS, émissions de Benjamin Petrover (à partir de 2018)"],
+      ["Exposition","Centre culturel Harmonia, Jérusalem (juin 2022)"],
+      ["Interviews","Arutz 14, « Israel HaBoker » (2022) · Le Plus Hebdo, « L’Art de vivre d’Emmanuel Alimi » (2020) · Alyah.fr (2017)"],
+      ["Films","Till the Moon Be No More (documentaire, 2017) · Tout-Seul(s) (2013) · parodies et courts-métrages (2013-2015)"],
+      ["Live painting","Mariages et événements en Israël"],
+    ];
+    const V = [["AciPoe7Bld8","Till the Moon Be No More",t("Documentaire, 2017","Documentary, 2017")],["gDdhlXROUTo","Tout-Seul(s)",t("Court-métrage, 2013","Short film, 2013")]];
     return head(t("Biographie","Biography"),t("Qui est Alimi ?","Who is Alimi?"),"")+`<div class="wrap"><div class="bio">
       <img class="portrait" src="${src(S.portrait,1200)}" alt="Emmanuel Alimi">
       <div>${P.map(x=>`<p>${esc(x)}</p>`).join("")}
-      <blockquote style="margin-top:36px">${t("« L'art est un anti-destin. »","“Art is an anti-destiny.”")}<cite>André Malraux</cite></blockquote>
-      <p style="margin-top:28px">${t("Et maintenant, l'art est accessible à tous. Shalom !","And now, art is for everyone. Shalom!")}</p></div></div></div>`;
+      <blockquote style="margin-top:36px">${t("« L'art est un anti-destin. »","“Art is an anti-destiny.”")}<cite>André Malraux</cite></blockquote></div></div>
+      <section class="reperes"><h2>${t("Repères","Highlights")}</h2><dl>${R.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>
+      <section class="videos"><h2>${t("Films","Films")}</h2><div class="vgrid">${V.map(([id,ti,su])=>`<figure><div class="vframe"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(ti)}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption><b>${esc(ti)}</b> · ${esc(su)}</figcaption></figure>`).join("")}</div></section></div>`;
   },
   contact(){ return contactBlock(true); }
 };
